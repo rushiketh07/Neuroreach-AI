@@ -1,0 +1,16 @@
+# Exclude local environments, caches, and databases from Docker build context
+.git
+.venv
+backend/.venv
+node_modules
+frontend/node_modules
+frontend/dist
+__pycache__
+**/__pycache__
+.pytest_cache
+*.db
+*.sqlite3
+.env
+.env.*
+frontend/.env
+frontend/.env.*

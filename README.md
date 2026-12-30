@@ -196,8 +196,10 @@ Test coverage includes:
 
 ## Deployment Blueprints Included
 
-- **Backend + PostgreSQL (`render.yaml`):** Ready for Render Blueprint deploy (managed PostgreSQL + FastAPI Docker service). Set `GEMINI_API_KEY` and `CORS_ORIGINS` in the Render dashboard.
-- **Frontend (`vercel.json`):** Ready for Vercel deploy with root directory `frontend` and env var `VITE_API_BASE_URL` pointing to the deployed FastAPI URL.
+- **Unified Full-Stack Deploy (`Dockerfile` + `render.yaml` — Recommended):** Builds the React + Vite frontend and serves both the UI and FastAPI API (plus managed PostgreSQL) from **one single HTTPS URL** with zero CORS issues. Connect `https://github.com/rushiketh07/Neuroreach-AI` as a Render Blueprint and optionally set `GEMINI_API_KEY`.
+- **Split Frontend Deploy (`vercel.json`):** Optional Vercel deploy with root directory `frontend` and `VITE_API_BASE_URL` pointing to a separately hosted FastAPI backend.
+
+> **Unified local mode:** After running `npm --prefix frontend run build`, starting FastAPI (`uvicorn app.main:app --app-dir backend --port 8000`) serves the **entire application** (React UI + API + Swagger `/docs`) from `http://localhost:8000`.
 
 ---
 
